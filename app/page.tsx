@@ -5,6 +5,7 @@ import { CONTACT, SITE } from '@/lib/constants';
 import { pageOpenGraph, pageTwitter } from '@/lib/seo';
 import { HomeIcon, SparklesIcon, BoxIcon, StarIcon, DiamondIcon, HandshakeIcon, LeafIcon, PhoneIcon, CheckIcon } from './components/Icons';
 import TestimonialCarousel from './components/TestimonialCarousel';
+import FAQSection from './components/FAQSection';
 import heroMascot from '@/public/graphics/JEDY-1.webp';
 
 export const metadata: Metadata = {
@@ -187,6 +188,8 @@ export default function Home() {
 
             {/* Testimonials */}
       <TestimonialCarousel />
+
+      <FAQSection pagePath="/" />
 
       <section className="py-20 bg-cream-50">
         <div className="max-w-6xl mx-auto px-4">

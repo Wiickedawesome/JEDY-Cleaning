@@ -1,4 +1,4 @@
-import { CONTACT, SITE } from '@/lib/constants';
+import { CONTACT, SERVICE_AREAS, SITE } from '@/lib/constants';
 
 interface ServiceSchemaProps {
   services: {
@@ -18,7 +18,8 @@ export default function ServiceSchema({ services }: ServiceSchemaProps) {
           name: service.name,
           description: service.description,
           provider: {
-            '@type': 'LocalBusiness',
+            '@type': 'HomeAndConstructionBusiness',
+            '@id': `${SITE.url}/#organization`,
             name: SITE.name,
             url: SITE.url,
             telephone: CONTACT.phoneSchema,
@@ -29,14 +30,14 @@ export default function ServiceSchema({ services }: ServiceSchemaProps) {
               addressCountry: 'US',
             },
           },
-          areaServed: {
-            '@type': 'City',
-            name: 'Knoxville',
+          areaServed: SERVICE_AREAS.map((area) => ({
+            '@type': 'Place',
+            name: area,
             containedInPlace: {
               '@type': 'State',
               name: 'Tennessee',
             },
-          },
+          })),
         };
 
         return (

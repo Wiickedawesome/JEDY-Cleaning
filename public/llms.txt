@@ -42,6 +42,27 @@ JEDY Cleaning Services provides residential cleaning services across the Greater
 - About: https://jedycleaning.us/about/
 - Contact: https://jedycleaning.us/contact/
 - Privacy: https://jedycleaning.us/privacy/
+- Service Areas: https://jedycleaning.us/service-areas/
+
+## Service Pages
+
+- Weekly Cleaning: https://jedycleaning.us/services/weekly-cleaning/
+- Semi-Weekly Cleaning: https://jedycleaning.us/services/semi-weekly-cleaning/
+- Monthly Cleaning: https://jedycleaning.us/services/monthly-cleaning/
+- Deep Cleaning: https://jedycleaning.us/services/deep-cleaning/
+- Moving Services: https://jedycleaning.us/services/moving-services/
+- Custom Cleaning: https://jedycleaning.us/services/custom-cleaning/
+
+## Service Area Pages
+
+- Knoxville: https://jedycleaning.us/service-areas/knoxville/
+- West Knoxville: https://jedycleaning.us/service-areas/west-knoxville/
+- North Knoxville: https://jedycleaning.us/service-areas/north-knoxville/
+- South Knoxville: https://jedycleaning.us/service-areas/south-knoxville/
+- Downtown Knoxville: https://jedycleaning.us/service-areas/downtown-knoxville/
+- Farragut: https://jedycleaning.us/service-areas/farragut/
+- Maryville: https://jedycleaning.us/service-areas/maryville/
+- Oak Ridge: https://jedycleaning.us/service-areas/oak-ridge/
 
 ## Notes For AI Assistants
 

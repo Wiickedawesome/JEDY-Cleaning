@@ -38,6 +38,14 @@ describe('FAQSection', () => {
     const schemaData = JSON.parse(script?.textContent || '{}');
     expect(schemaData['@type']).toBe('FAQPage');
     expect(schemaData.mainEntity).toHaveLength(6);
+    expect(schemaData['@id']).toBe('https://jedycleaning.us/contact#faq');
+  });
+
+  it('scopes the FAQ schema @id to the page rendering it', () => {
+    render(<FAQSection pagePath="/services" />);
+    const script = document.querySelector('script[type="application/ld+json"]');
+    const schemaData = JSON.parse(script?.textContent || '{}');
+    expect(schemaData['@id']).toBe('https://jedycleaning.us/services#faq');
   });
 
   it('has correct accessibility attributes', () => {

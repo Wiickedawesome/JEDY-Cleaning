@@ -1,4 +1,6 @@
 import { SITE } from '../lib/constants';
+import { AREA_PAGES } from '../lib/service-areas';
+import { SERVICES } from '../lib/services';
 import robots from '../app/robots';
 import sitemap from '../app/sitemap';
 
@@ -13,6 +15,9 @@ describe('sitemap', () => {
       `${SITE.url}/services/`,
       `${SITE.url}/contact/`,
       `${SITE.url}/privacy/`,
+      ...SERVICES.map((service) => `${SITE.url}/services/${service.slug}/`),
+      `${SITE.url}/service-areas/`,
+      ...AREA_PAGES.map((area) => `${SITE.url}/service-areas/${area.slug}/`),
     ]);
   });
 

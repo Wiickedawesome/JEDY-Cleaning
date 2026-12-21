@@ -34,7 +34,7 @@ export function pageOpenGraph({ title, description, url }: PageMeta): Metadata['
 /** Twitter card tags that mirror the page's own title and description. */
 export function pageTwitter({ title, description }: Omit<PageMeta, 'url'>): Metadata['twitter'] {
   return {
-    card: 'summary',
+    card: 'summary_large_image',
     title,
     description,
     images: [SEO.defaultOgImage],

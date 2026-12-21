@@ -6,10 +6,10 @@ export const SITE = {
 
 export const SEO = {
   locale: 'en_US',
-  defaultOgImage: '/graphics/icon-512x512.png',
-  defaultOgImageWidth: 512,
-  defaultOgImageHeight: 512,
-  defaultOgImageAlt: 'JEDY Cleaning logo',
+  defaultOgImage: '/graphics/og-image.jpg',
+  defaultOgImageWidth: 1200,
+  defaultOgImageHeight: 630,
+  defaultOgImageAlt: 'JEDY Cleaning — professional house cleaning in Knoxville, TN',
 } as const;
 
 export const CONTACT = {

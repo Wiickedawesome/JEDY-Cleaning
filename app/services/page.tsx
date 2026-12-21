@@ -4,8 +4,10 @@ import { HomeIcon, SparklesIcon, CalendarIcon, SpongeIcon, BoxIcon, StarIcon, Ch
 import type { Metadata } from 'next';
 import ServiceSchema from '../components/ServiceSchema';
 import BreadcrumbSchema from '../components/BreadcrumbSchema';
+import FAQSection from '../components/FAQSection';
 import { CONTACT, SITE } from '@/lib/constants';
 import { pageOpenGraph, pageTwitter } from '@/lib/seo';
+import { SERVICES } from '@/lib/services';
 import servicesMascot from '@/public/graphics/jedycleaning.webp';
 
 const iconMap: Record<string, React.ReactNode> = {
@@ -34,87 +36,7 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  const services = [
-    {
-      id: 'weekly-cleaning',
-      title: 'Weekly Cleaning',
-      description: 'Regular weekly cleaning services to keep your home consistently fresh and spotless. Perfect for busy families and professionals.',
-      features: [
-        'Thorough dusting and vacuuming',
-        'Kitchen and bathroom sanitization',
-        'Floor cleaning and mopping',
-        'Trash removal'
-      ],
-      icon: 'home',
-      iconColor: 'bg-brand-lavender/20 text-brand-mauve',
-    },
-    {
-      id: 'semi-weekly-cleaning',
-      title: 'Semi-Weekly Cleaning',
-      description: 'Bi-weekly cleaning services that maintain a clean and healthy living environment without the weekly commitment.',
-      features: [
-        'Comprehensive cleaning routine',
-        'Flexible scheduling',
-        'Cost-effective solution',
-        'Consistent quality'
-      ],
-      icon: 'sparkles',
-      iconColor: 'bg-brand-pink-light/30 text-brand-pink',
-    },
-    {
-      id: 'monthly-cleaning',
-      title: 'Monthly Cleaning',
-      description: 'Monthly deep maintenance to keep your space in great condition. Ideal for smaller homes or supplementing your own cleaning.',
-      features: [
-        'Full home cleaning',
-        'Detailed attention',
-        'Budget-friendly option',
-        'Professional results'
-      ],
-      icon: 'calendar',
-      iconColor: 'bg-brand-lavender/20 text-brand-mauve',
-    },
-    {
-      id: 'deep-cleaning',
-      title: 'Deep Cleaning',
-      description: 'Intensive, top-to-bottom cleaning for those times when your home needs extra attention. Perfect for seasonal cleaning or special occasions.',
-      features: [
-        'Baseboards and trim cleaning',
-        'Inside appliances and cabinets',
-        'Window and blind cleaning',
-        'Detailed grout and tile work'
-      ],
-      icon: 'sponge',
-      iconColor: 'bg-brand-pink-light/30 text-brand-pink',
-    },
-    {
-      id: 'moving-services',
-      title: 'Moving Services',
-      description: 'Make your move stress-free with our specialized cleaning services. We handle move-in and move-out cleaning to ensure a fresh start.',
-      features: [
-        'Move-in cleaning preparation',
-        'Move-out cleaning for deposits',
-        'Empty home deep cleaning',
-        'Flexible scheduling around your move'
-      ],
-      icon: 'box',
-      iconColor: 'bg-brand-lavender/20 text-brand-mauve',
-    },
-    {
-      id: 'custom-cleaning',
-      title: 'Custom Cleaning',
-      description: 'We offer much more! Have specific cleaning needs? We create custom cleaning plans tailored to your unique requirements and schedule.',
-      features: [
-        'Personalized cleaning plans',
-        'Special event preparation',
-        'One-time or recurring services',
-        'Flexible service options'
-      ],
-      icon: 'star',
-      iconColor: 'bg-yellow-50 text-yellow-500',
-
-    }
-  ];
+  const services = SERVICES;
 
   // Prepare service data for schema
   const serviceSchemaData = services.map(s => ({
@@ -167,8 +89,8 @@ export default function ServicesPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service) => (
               <div
-                key={service.id}
-                id={service.id}
+                key={service.slug}
+                id={service.slug}
                 className="bg-white rounded-2xl border border-gray-100 shadow-md hover:shadow-lg p-8 transition-all duration-300 hover:-translate-y-1 group scroll-mt-24"
               >
                 <div className="relative z-10">
@@ -189,12 +111,21 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="mt-6 inline-flex items-center gap-1 font-semibold text-brand-mauve hover:text-brand-pink transition-colors"
+                  >
+                    Learn more →
+                  </Link>
                 </div>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* FAQ Section */}
+      <FAQSection pagePath="/services" />
 
       {/* CTA Section */}
       <section className="py-20 bg-cream-50">

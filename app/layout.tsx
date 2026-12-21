@@ -5,12 +5,16 @@ import './globals.css';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import LocalBusinessSchema from './components/LocalBusinessSchema';
-import { Outfit } from 'next/font/google';
+import localFont from 'next/font/local';
 import { CONTACT, SEO, SITE } from '@/lib/constants';
 
-const outfit = Outfit({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+// Self-hosted variable font (weight 300-700) so builds never depend on fetching
+// from Google Fonts at build time.
+const outfit = localFont({
+  src: './fonts/Outfit-Variable.woff2',
+  weight: '300 700',
+  style: 'normal',
+  display: 'swap',
   variable: '--font-outfit',
 });
 
@@ -75,7 +79,7 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: `${SITE.name} — House Cleaning in Knoxville, TN`,
     description:
       'Professional, trusted house cleaning in Knoxville, TN. Weekly, deep, and move-out cleaning. Get a free quote today.',
@@ -108,13 +112,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Preconnect hints for external resources */}
         <link rel="preconnect" href="https://api.web3forms.com" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* Security meta tags — required for GitHub Pages (no HTTP headers available) */}
         <meta name="referrer" content="strict-origin-when-cross-origin" />
         <meta
           httpEquiv="Content-Security-Policy"
-          content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://api.web3forms.com https://www.googletagmanager.com; frame-src https://maps.google.com https://www.google.com https://www.googletagmanager.com;"
+          content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://api.web3forms.com https://www.googletagmanager.com; frame-src https://maps.google.com https://www.google.com https://www.googletagmanager.com;"
         />
       </head>
       <body

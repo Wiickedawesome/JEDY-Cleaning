@@ -43,7 +43,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['Outfit', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-outfit)', 'system-ui', 'sans-serif'],
         serif: ['Quiche Display', 'Georgia', 'serif'],
       },
       typography: ((theme: any) => ({

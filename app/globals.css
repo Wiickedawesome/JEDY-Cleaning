@@ -24,7 +24,7 @@ html {
 
 body {
   @apply bg-cream-50 text-brown-800;
-  font-family: 'Outfit', system-ui, sans-serif;
+  font-family: var(--font-outfit), system-ui, sans-serif;
 }
 
 /* Typography */

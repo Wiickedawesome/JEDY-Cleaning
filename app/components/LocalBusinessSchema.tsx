@@ -7,11 +7,13 @@ export default function LocalBusinessSchema() {
 
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'CleaningService',
+    // `CleaningService` is not a schema.org type; HomeAndConstructionBusiness is the
+    // closest valid LocalBusiness subtype for a home-services business.
+    '@type': 'HomeAndConstructionBusiness',
     '@id': `${SITE.url}/#organization`,
     name: SITE.name,
     image: `${SITE.url}${SEO.defaultOgImage}`,
-    logo: `${SITE.url}${SEO.defaultOgImage}`,
+    logo: `${SITE.url}/graphics/icon-512x512.png`,
     url: SITE.url,
     telephone: CONTACT.phoneSchema,
     email: CONTACT.email,

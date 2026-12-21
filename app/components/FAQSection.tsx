@@ -33,11 +33,11 @@ export const faqs = [
   },
 ];
 
-const faqSchema = {
+const faqSchemaFor = (pagePath: string) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  '@id': `${SITE.url}/contact#faq`,
-  url: `${SITE.url}/contact#faq`,
+  '@id': `${SITE.url}${pagePath}#faq`,
+  url: `${SITE.url}${pagePath}#faq`,
   mainEntity: faqs.map((faq) => ({
     '@type': 'Question',
     name: faq.question,
@@ -46,9 +46,16 @@ const faqSchema = {
       text: faq.answer,
     },
   })),
-};
+});
 
-export default function FAQSection() {
+interface FAQSectionProps {
+  /** Route path of the page rendering the FAQ, so each page's FAQPage schema has its own @id. */
+  pagePath?: string;
+}
+
+export default function FAQSection({ pagePath = '/contact' }: FAQSectionProps) {
+  const faqSchema = faqSchemaFor(pagePath);
+
   return (
     <section className="py-20 px-4 bg-white" role="region" aria-labelledby="faq-heading">
       <script

@@ -19,17 +19,17 @@ export default function Footer() {
             <h4 className="font-bold mb-4 text-brand-pink-light">Services</h4>
             <ul className="space-y-2 text-cream-100">
               <li>
-                <Link href="/services/#weekly-cleaning" className="hover:text-brand-pink-light transition-colors">
+                <Link href="/services/weekly-cleaning" className="hover:text-brand-pink-light transition-colors">
                   Weekly Cleaning
                 </Link>
               </li>
               <li>
-                <Link href="/services/#deep-cleaning" className="hover:text-brand-pink-light transition-colors">
+                <Link href="/services/deep-cleaning" className="hover:text-brand-pink-light transition-colors">
                   Deep Cleaning
                 </Link>
               </li>
               <li>
-                <Link href="/services/#moving-services" className="hover:text-brand-pink-light transition-colors">
+                <Link href="/services/moving-services" className="hover:text-brand-pink-light transition-colors">
                   Move In/Out
                 </Link>
               </li>
@@ -41,6 +41,11 @@ export default function Footer() {
               <li>
                 <Link href="/about" className="hover:text-brand-pink-light transition-colors">
                   About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/service-areas" className="hover:text-brand-pink-light transition-colors">
+                  Service Areas
                 </Link>
               </li>
               <li>
