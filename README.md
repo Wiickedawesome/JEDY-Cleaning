@@ -46,7 +46,9 @@ jedy-cleaning/
 │   ├── about/              # About page
 │   ├── contact/            # Contact page
 │   ├── privacy/            # Privacy page
-│   ├── services/           # Services page
+│   ├── services/           # Services page + [slug] service detail pages
+│   ├── service-areas/      # Service area index + [slug] area pages
+│   ├── fonts/              # Self-hosted Outfit variable font (next/font/local)
 │   ├── globals.css         # Global styles
 │   ├── layout.tsx          # Root layout
 │   ├── page.tsx            # Home page
@@ -57,6 +59,8 @@ jedy-cleaning/
 │   ├── constants.ts        # Business details, service areas, copy constants
 │   ├── contact.ts          # Contact-form delivery boundary (Web3Forms)
 │   ├── navigation.ts       # Active-nav path matching
+│   ├── services.ts         # Service definitions shared by services + detail pages
+│   ├── service-areas.ts    # Area slug mapping for service area pages
 │   └── seo.ts              # Shared Open Graph / Twitter metadata
 ├── public/                 # Static assets
 ├── docs/                   # Audit and remediation records
@@ -118,15 +122,20 @@ npm test             # Run Jest tests
 ### Typography
 
 - **Headings**: Quiche Display (self-hosted from `public/fonts/`, declared in `app/globals.css`)
-- **Body**: Outfit (Google Fonts via `next/font/google`)
+- **Body**: Outfit variable font (self-hosted from `app/fonts/` via `next/font/local`; no build-time
+  network fetch to Google Fonts)
 
 ## 📄 Pages
 
-- **Home** - Hero section with services overview
-- **Services** - Detailed service offerings
+- **Home** - Hero section with services overview, testimonials, FAQ
+- **Services** - Detailed service offerings (each links to its own page)
+- **Service detail** (`/services/<slug>/`) - One page per service, generated from `lib/services.ts`
+- **Service areas** (`/service-areas/`) - Index plus one page per area, generated from `lib/service-areas.ts`
 - **About** - Company story and team
 - **Contact** - Contact form and information
 - **Privacy** - Privacy policy
+
+Social previews use `public/graphics/og-image.jpg` (1200×630) with `twitter:card=summary_large_image`.
 
 ## ✉️ Contact Form
 
